@@ -1,0 +1,41 @@
+name: UI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"   # nightly run
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Chrome and Firefox come pre-installed on ubuntu-latest, and
+      # Selenium Manager downloads the matching driver automatically.
+      - name: Run tests
+        run: pytest --browser ${{ matrix.browser }} --headless --html=report-${{ matrix.browser }}.html --self-contained-html
+
+      - name: Upload report and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.browser }}
+          path: |
+            report-${{ matrix.browser }}.html
+            test-results/

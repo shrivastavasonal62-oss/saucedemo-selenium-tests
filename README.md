@@ -1,6 +1,6 @@
 # SauceDemo UI Test Automation (Python + Selenium)
 
-![UI Tests](https://github.com/YOUR_USERNAME/saucedemo-selenium-tests/actions/workflows/tests.yml/badge.svg)
+![UI Tests](https://github.com/shrivastavasonal62-oss/saucedemo-selenium-tests/actions/workflows/tests.yml/badge.svg)
 
 End-to-end UI tests for the public demo shop [saucedemo.com](https://www.saucedemo.com),
 built with **Python, pytest and Selenium WebDriver**, and run automatically in **GitHub Actions**.
